@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<!-- PARTICLES -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Poppins;
+    background:#000;
+    overflow:hidden;
+    color:white;
+}
+
+/* particles bg */
+#particles-js{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* center box */
+.login-box{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(0,0,0,0.7);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 40px #00ffcc44;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+/* buttons */
+.btn{
+    display:block;
+    width:250px;
+    padding:14px;
+    margin:15px auto;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    color:white;
+}
+
+.google{
+    background:#db4437;
+}
+.google:hover{
+    box-shadow:0 0 20px #db4437;
+}
+
+.discord{
+    background:#5865F2;
+}
+.discord:hover{
+    box-shadow:0 0 20px #5865F2;
+}
+
+/* custom cursor */
+.cursor{
+    width:20px;
+    height:20px;
+    border:2px solid #00ffcc;
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    transition:0.05s;
+    z-index:999;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+<div class="cursor"></div>
+
+<div class="login-box">
+    <h1>Login</h1>
+
+    <button class="btn google" onclick="googleLogin()">
+        Login with Google
+    </button>
+
+    <button class="btn discord" onclick="discordLogin()">
+        Login with Discord
+    </button>
+</div>
+
+<script>
+/* PARTICLES */
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 80 },
+    size: { value: 3 },
+    color: { value: "#00ffcc" },
+    line_linked: { enable: true, color: "#00ffcc" },
+    move: { speed: 2 }
+  }
+});
+
+/* CUSTOM CURSOR */
+const cursor = document.querySelector(".cursor");
+document.addEventListener("mousemove", e=>{
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+});
+
+/* GOOGLE LOGIN */
+function googleLogin(){
+    const clientId = "855294487890-fcdb054un4p89hm8usq44n9gln4bnmli.apps.googleusercontent.com";
+    const redirect = "https://website2-ten-lake.vercel.app/";
+    const scope = "diamondmatrix007@gmail.com";
+
+    const url =
+    `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${redirect}&response_type=token&scope=${scope}`;
+
+    window.location.href = url;
+}
+
+/* DISCORD LOGIN */
+function discordLogin(){
+    const clientId = "1472998173080293570";
+    const redirect = "https://website2-ten-lake.vercel.app/";
+    const scope = "diamondmatrix007@gmail.com";
+
+    const url =
+    `https://discord.com/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirect}&response_type=token&scope=${scope}`;
+
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
